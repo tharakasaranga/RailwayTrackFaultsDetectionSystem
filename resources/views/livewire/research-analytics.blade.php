@@ -1,37 +1,39 @@
-<div class="container py-4">
-    <div class="mb-4">
-        <div class="text-uppercase small fw-semibold text-primary mb-2">Research workspace · operational evidence</div>
-        <h1 class="h2 fw-bold text-dark mb-2">Research analytics</h1>
-        <p class="text-secondary mb-0">Explore recorded video analyses and defect detections. These operational summaries are not a substitute for a labeled test-set benchmark.</p>
+<div class="page-shell">
+    <div class="page-header">
+        <div>
+            <div class="page-eyebrow">Research workspace · operational evidence</div>
+            <h1 class="page-title">Research analytics</h1>
+            <p class="page-description">Explore recorded video analyses and defect detections. These operational summaries are not a substitute for a labeled test-set benchmark.</p>
+        </div>
     </div>
 
     <div class="row g-3 mb-4">
         <div class="col-6 col-xl-3">
-            <div class="card h-100 border-0 shadow-sm rounded-4"><div class="card-body p-4">
-                <div class="small text-secondary fw-semibold">Videos analyzed</div>
-                <div class="display-6 fw-bold mt-2">{{ number_format($totalVideos) }}</div>
+            <div class="card metric-card h-100 border-0 shadow-sm rounded-4"><div class="card-body p-4">
+                <div class="metric-label">Videos analyzed</div>
+                <div class="metric-value">{{ number_format($totalVideos) }}</div>
                 <div class="small text-secondary">All recorded submissions</div>
             </div></div>
         </div>
         <div class="col-6 col-xl-3">
-            <div class="card h-100 border-0 shadow-sm rounded-4"><div class="card-body p-4">
-                <div class="small text-secondary fw-semibold">Completed analyses</div>
-                <div class="display-6 fw-bold text-success mt-2">{{ number_format($completedVideos) }}</div>
+            <div class="card metric-card h-100 border-0 shadow-sm rounded-4"><div class="card-body p-4">
+                <div class="metric-label">Completed analyses</div>
+                <div class="metric-value text-success">{{ number_format($completedVideos) }}</div>
                 <div class="small text-secondary">{{ number_format($completionRate, 1) }}% of submissions</div>
             </div></div>
         </div>
         <div class="col-6 col-xl-3">
-            <div class="card h-100 border-0 shadow-sm rounded-4"><div class="card-body p-4">
-                <div class="small text-secondary fw-semibold">Recorded detections</div>
-                <div class="display-6 fw-bold text-primary mt-2">{{ number_format($detectionCount) }}</div>
+            <div class="card metric-card h-100 border-0 shadow-sm rounded-4"><div class="card-body p-4">
+                <div class="metric-label">Recorded detections</div>
+                <div class="metric-value text-primary">{{ number_format($detectionCount) }}</div>
                 <div class="small text-secondary">Individual detected objects</div>
             </div></div>
         </div>
         <div class="col-6 col-xl-3">
-            <div class="card h-100 border-0 shadow-sm rounded-4"><div class="card-body p-4">
-                <div class="small text-secondary fw-semibold">Mean detection confidence</div>
+            <div class="card metric-card h-100 border-0 shadow-sm rounded-4"><div class="card-body p-4">
+                <div class="metric-label">Mean detection confidence</div>
                 @if ($averageConfidence !== null)
-                    <div class="display-6 fw-bold text-dark mt-2">{{ number_format($averageConfidence, 1) }}%</div>
+                    <div class="metric-value">{{ number_format($averageConfidence, 1) }}%</div>
                     <div class="small text-secondary">Across recorded detections</div>
                 @else
                     <div class="h3 fw-bold text-secondary mt-3">No data</div>
@@ -46,7 +48,7 @@
             <section class="card h-100 border-0 shadow-sm rounded-4">
                 <div class="card-body p-4">
                     <div class="d-flex justify-content-between align-items-start gap-3 mb-4">
-                        <div><h2 class="h5 fw-bold mb-1">Analysis activity</h2><p class="small text-secondary mb-0">Video submissions per day · {{ $periodStart }} – {{ $periodEnd }}</p></div>
+                        <div><h2 class="section-title mb-1">Analysis activity</h2><p class="small text-secondary mb-0">Video submissions per day · {{ $periodStart }} – {{ $periodEnd }}</p></div>
                         <span class="badge text-bg-light border text-dark">Last 7 days</span>
                     </div>
                     <div class="d-flex align-items-end gap-2 gap-md-3" style="height: 210px;" role="img" aria-label="Daily video submissions for the last seven days">
@@ -64,7 +66,7 @@
         <div class="col-12 col-xl-5">
             <section class="card h-100 border-0 shadow-sm rounded-4">
                 <div class="card-body p-4">
-                    <h2 class="h5 fw-bold mb-1">Model usage</h2>
+                    <h2 class="section-title mb-1">Model usage</h2>
                     <p class="small text-secondary mb-4">Submitted analyses by selected inference mode</p>
                     @forelse ($modelUsage as $model)
                         <div class="d-flex justify-content-between align-items-center border-bottom py-3">
@@ -83,7 +85,7 @@
         <div class="col-12 col-xl-7">
             <section class="card h-100 border-0 shadow-sm rounded-4">
                 <div class="card-body p-4">
-                    <h2 class="h5 fw-bold mb-1">Most frequently detected defects</h2>
+                    <h2 class="section-title mb-1">Most frequently detected defects</h2>
                     <p class="small text-secondary mb-4">Counts reflect detector output, not ground-truth prevalence.</p>
                     @forelse ($topDefects as $defect)
                         @php($share = $detectionCount > 0 ? $defect->total / $detectionCount * 100 : 0)
@@ -105,7 +107,7 @@
         <div class="col-12 col-xl-5">
             <section class="card h-100 border-0 shadow-sm rounded-4">
                 <div class="card-body p-4">
-                    <h2 class="h5 fw-bold mb-1">Risk-level distribution</h2>
+                    <h2 class="section-title mb-1">Risk-level distribution</h2>
                     <p class="small text-secondary mb-4">Risk labels assigned by the current analysis pipeline</p>
                     @foreach (['high' => 'danger', 'medium' => 'warning', 'low' => 'success'] as $risk => $tone)
                         @php($count = (int) $riskCounts->get($risk, 0))

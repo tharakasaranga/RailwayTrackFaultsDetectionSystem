@@ -1,40 +1,72 @@
-<div class="container py-4">
-    <div class="mb-4">
-        <h2 class="fw-bold text-dark mb-1">Railway Fault Detection Dashboard</h2>
-        <p class="text-muted mb-0">Real-time overview of AI track analyses and defect predictions.</p>
+<div class="page-shell">
+    <div class="page-header">
+        <div>
+            <div class="page-eyebrow">Overview</div>
+            <h1 class="page-title">Railway inspection dashboard</h1>
+            <p class="page-description">A clear view of your track inspections, processing activity, and detected faults.</p>
+        </div>
+        <a href="{{ route('videos.upload') }}" class="btn btn-primary rounded-pill px-4 py-2">Analyze a video</a>
     </div>
 
     {{-- Metrics Grid --}}
     <div class="row g-3 mb-4">
-        <div class="col-md-3">
-            <div class="card border-0 shadow-sm rounded-4">
+        <div class="col-6 col-xl-3">
+            <div class="card metric-card border-0 shadow-sm rounded-4">
                 <div class="card-body p-4">
-                    <span class="text-muted small fw-semibold">Total Videos</span>
-                    <h2 class="fw-bold text-dark mt-2 mb-0">{{ $totalVideos }}</h2>
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <span class="metric-label">Total videos</span>
+                            <div class="metric-value">{{ number_format($totalVideos) }}</div>
+                        </div>
+                        <span class="metric-icon" aria-hidden="true">
+                            <i class="fa-solid fa-film" aria-hidden="true"></i>
+                        </span>
+                    </div>
                 </div>
             </div>
         </div>
-        <div class="col-md-3">
-            <div class="card border-0 shadow-sm rounded-4">
+        <div class="col-6 col-xl-3">
+            <div class="card metric-card border-0 shadow-sm rounded-4">
                 <div class="card-body p-4">
-                    <span class="text-muted small fw-semibold">Completed</span>
-                    <h2 class="fw-bold text-success mt-2 mb-0">{{ $completedVideos }}</h2>
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <span class="metric-label">Completed</span>
+                            <div class="metric-value text-success">{{ number_format($completedVideos) }}</div>
+                        </div>
+                        <span class="metric-icon text-success" aria-hidden="true">
+                            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                        </span>
+                    </div>
                 </div>
             </div>
         </div>
-        <div class="col-md-3">
-            <div class="card border-0 shadow-sm rounded-4">
+        <div class="col-6 col-xl-3">
+            <div class="card metric-card border-0 shadow-sm rounded-4">
                 <div class="card-body p-4">
-                    <span class="text-muted small fw-semibold">Processing</span>
-                    <h2 class="fw-bold text-warning mt-2 mb-0">{{ $processingVideos }}</h2>
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <span class="metric-label">Processing</span>
+                            <div class="metric-value text-warning">{{ number_format($processingVideos) }}</div>
+                        </div>
+                        <span class="metric-icon text-warning" aria-hidden="true">
+                            <i class="fa-solid fa-clock" aria-hidden="true"></i>
+                        </span>
+                    </div>
                 </div>
             </div>
         </div>
-        <div class="col-md-3">
-            <div class="card border-0 shadow-sm rounded-4">
+        <div class="col-6 col-xl-3">
+            <div class="card metric-card border-0 shadow-sm rounded-4">
                 <div class="card-body p-4">
-                    <span class="text-muted small fw-semibold">Detected Defects</span>
-                    <h2 class="fw-bold text-danger mt-2 mb-0">{{ $totalDetections }}</h2>
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <span class="metric-label">Detected defects</span>
+                            <div class="metric-value text-danger">{{ number_format($totalDetections) }}</div>
+                        </div>
+                        <span class="metric-icon text-danger" aria-hidden="true">
+                            <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                        </span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -44,7 +76,7 @@
     <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
         <div class="card-body p-4">
             <div class="d-flex justify-content-between align-items-center mb-3">
-                <h5 class="fw-bold mb-0">Recent Track Analyses</h5>
+                <h2 class="section-title mb-0">Recent track analyses</h2>
                 <a href="{{ route('videos.index') }}" class="btn btn-sm btn-outline-primary rounded-pill px-3">View All</a>
             </div>
 
@@ -60,13 +92,13 @@
                     <tbody>
                         @forelse ($recentVideos as $video)
                             <tr>
-                                <td class="fw-semibold text-dark">{{ $video->original_name }}</td>
+                                <td class="fw-semibold text-break">{{ $video->original_name }}</td>
                                 <td>
                                     <span class="badge {{ $video->status === 'completed' ? 'bg-success' : ($video->status === 'processing' ? 'bg-warning text-dark' : 'bg-secondary') }} rounded-pill px-3">
                                         {{ ucfirst($video->status) }}
                                     </span>
                                 </td>
-                                <td>{{ $video->created_at->format('Y-m-d') }}</td>
+                                <td class="text-nowrap">{{ $video->created_at->format('M j, Y') }}</td>
                             </tr>
                         @empty
                             <tr>

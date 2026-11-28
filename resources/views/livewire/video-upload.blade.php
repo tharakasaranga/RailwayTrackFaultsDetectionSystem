@@ -1,26 +1,17 @@
-<div class="container py-4"
+<div class="page-shell"
     x-on:video-upload-complete.window="$nextTick(() => document.getElementById('video-processing-progress')?.scrollIntoView({ behavior: 'smooth', block: 'center' }))">
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="page-header">
         <div>
-            <h2 class="fw-bold text-dark mb-1">Analyze Railway Track Video</h2>
-            <p class="text-muted mb-0">
-                Upload a railway video for automated railway fault detection.
-            </p>
+            <div class="page-eyebrow">New inspection</div>
+            <h1 class="page-title">Analyze a track video</h1>
+            <p class="page-description">Upload inspection footage and choose a detection model to find potential track faults.</p>
         </div>
 
         <a href="{{ route('videos.index') }}" class="btn btn-outline-secondary rounded-pill px-4">
-            Back to List
+            View analysis history
         </a>
     </div>
-
-    @if (session()->has('success'))
-        <div class="alert alert-success border-0 shadow-sm alert-dismissible fade show mb-4">
-            <i class="bi bi-check-circle-fill me-2"></i>
-            {{ session('success') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    @endif
 
     <div class="card border-0 shadow-sm rounded-4">
         <div class="card-body p-4 p-md-5">
@@ -38,9 +29,9 @@
                 x-on:livewire:reset="fileSelected = false; isUploading = false; isSubmitting = false; progress = 0;">
 
                 <div class="mb-4">
-                    <label class="form-label fw-semibold">Railway Track Video</label>
+                    <label for="video-file" class="form-label fw-semibold">Railway track video</label>
 
-                    <input type="file" class="form-control form-control-lg @error('videoFile') is-invalid @enderror"
+                    <input id="video-file" type="file" class="form-control form-control-lg @error('videoFile') is-invalid @enderror"
                         wire:model="videoFile" accept=".mp4,.avi,.mov,.mkv"
                         @change="fileSelected = $event.target.files.length > 0">
 
@@ -48,11 +39,11 @@
                         <div class="invalid-feedback d-block">{{ $message }}</div>
                     @enderror
 
-                    <div class="form-text">
-                        MP4, AVI, MOV, MKV — maximum 500 MB.
+                    <div class="form-text mt-2">
+                        Supported formats: MP4, AVI, MOV, MKV. Maximum file size: 500 MB.
                     </div>
 
-                    <div x-show="isUploading" style="display:none;" class="mt-3">
+                    <div x-show="isUploading" style="display:none;" class="mt-3" role="status" aria-live="polite">
                         <div class="d-flex justify-content-between mb-1">
                             <span class="small fw-semibold text-primary">
                                 Uploading video...
@@ -62,7 +53,8 @@
 
                         <div class="progress" style="height:12px;">
                             <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar"
-                                :style="'width:' + progress + '%'"></div>
+                                :style="'width:' + progress + '%'" :aria-valuenow="progress" aria-valuemin="0"
+                                aria-valuemax="100"></div>
                         </div>
                     </div>
                 </div>
@@ -70,9 +62,9 @@
                 <div class="row g-3 mb-4">
 
                     <div class="col-md-6">
-                        <label class="form-label fw-semibold">Model</label>
+                        <label for="model-type" class="form-label fw-semibold">Model</label>
 
-                        <select class="form-select form-select-lg @error('modelType') is-invalid @enderror"
+                        <select id="model-type" class="form-select form-select-lg @error('modelType') is-invalid @enderror"
                             wire:model.live="modelType">
                             <option value="yolov8">YOLOv8</option>
                             <option value="mobilenet">MobileNet-SSDLite</option>
@@ -87,9 +79,9 @@
 
                     <div class="col-md-6">
                         @if ($modelType !== 'ensemble')
-                            <label class="form-label fw-semibold">Model Weights</label>
+                            <label for="model-weight" class="form-label fw-semibold">Model weights</label>
 
-                            <select class="form-select form-select-lg @error('modelWeightId') is-invalid @enderror"
+                            <select id="model-weight" class="form-select form-select-lg @error('modelWeightId') is-invalid @enderror"
                                 wire:model="modelWeightId">
                                 <option value="">-- Select Weights --</option>
 
@@ -111,11 +103,11 @@
                     </div>
 
                     <div class="col-md-6">
-                        <label class="form-label fw-semibold">
+                        <label for="confidence-threshold" class="form-label fw-semibold">
                             Confidence Threshold
                         </label>
 
-                        <input type="number"
+                        <input id="confidence-threshold" type="number"
                             class="form-control form-control-lg @error('confidence') is-invalid @enderror"
                             wire:model="confidence" min="0.01" max="1" step="0.01">
 
@@ -136,7 +128,7 @@
                         wire:target="startAnalysis">
 
                         <span x-show="!isUploading && !isSubmitting" wire:loading.remove wire:target="startAnalysis">
-                            <i class="bi bi-cpu me-2"></i>
+                            <i class="fa-solid fa-microchip me-2" aria-hidden="true"></i>
                             Start Video Analysis
                         </span>
 
@@ -201,7 +193,7 @@
 
                     <div class="alert alert-danger mb-0">
                         <h5 class="alert-heading">
-                            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                            <i class="fa-solid fa-triangle-exclamation me-2" aria-hidden="true"></i>
                             Video processing failed
                         </h5>
 
@@ -216,7 +208,7 @@
                             <span class="spinner-border spinner-border-sm text-primary me-2"></span>
                             Analyzing Railway Track Video...
                         @else
-                            <i class="bi bi-check-circle-fill text-success me-2"></i>
+                            <i class="fa-solid fa-circle-check text-success me-2" aria-hidden="true"></i>
                             Video Analysis Completed
                         @endif
                     </h5>
@@ -252,7 +244,7 @@
 
                     @if ($processingVideo->status === 'completed')
                         <div class="alert alert-success mt-3 mb-0">
-                            <i class="bi bi-check-circle me-2"></i>
+                            <i class="fa-solid fa-circle-check me-2" aria-hidden="true"></i>
                             The complete video has been analyzed and the results have been saved to the database.
                         </div>
 

@@ -1,11 +1,12 @@
-<div class="container py-4" wire:poll.5s>
-    <div class="d-flex justify-content-between align-items-center mb-4">
+<div class="page-shell" wire:poll.5s>
+    <div class="page-header">
         <div>
-            <h2 class="fw-bold text-dark mb-1">Analysis Results</h2>
-            <p class="text-muted mb-0">All processed track videos and detection logs.</p>
+            <div class="page-eyebrow">Inspection history</div>
+            <h1 class="page-title">Analysis results</h1>
+            <p class="page-description">Review video inspections, processing status, and saved results.</p>
         </div>
-        <a href="{{ route('videos.upload') }}" class="btn btn-primary rounded-pill px-4">
-            + Analyze New Video
+        <a href="{{ route('videos.upload') }}" class="btn btn-primary rounded-pill px-4 py-2">
+            + Analyze a video
         </a>
     </div>
 
@@ -26,23 +27,23 @@
                         @forelse ($videos as $video)
                             <tr>
                                 <td>
-                                    <div class="fw-semibold text-dark">{{ $video->original_name }}</div>
+                                    <div class="fw-semibold text-break">{{ $video->original_name }}</div>
                                     <small
                                         class="text-muted">{{ number_format(($video->file_size ?? 0) / 1024 / 1024, 2) }}
                                         MB</small>
                                 </td>
-                                <td>{{ $video->model_name ?? 'YOLOv8' }}</td>
+                                <td class="text-nowrap">{{ $video->model_name ?? 'YOLOv8' }}</td>
                                 <td>
                                     <span
                                         class="badge {{ $video->status === 'completed' ? 'bg-success' : ($video->status === 'failed' ? 'bg-danger' : ($video->status === 'processing' ? 'bg-warning text-dark' : 'bg-secondary')) }} rounded-pill px-3">
                                         {{ ucfirst($video->status) }}
                                     </span>
                                 </td>
-                                <td>{{ $video->created_at->format('Y-m-d H:i') }}</td>
+                                <td class="text-nowrap">{{ $video->created_at->format('M j, Y · H:i') }}</td>
                                 <td>
                                     <a href="{{ route('videos.show', $video) }}"
                                         class="btn btn-sm btn-outline-primary rounded-pill px-3">
-                                        View Details
+                                        View details
                                     </a>
                                 </td>
                             </tr>

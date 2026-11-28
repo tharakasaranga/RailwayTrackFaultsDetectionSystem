@@ -1,11 +1,11 @@
-<div class="container py-4">
-    <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4">
+<div class="page-shell">
+    <div class="page-header">
         <div>
-            <div class="text-uppercase small fw-semibold text-primary mb-2">Detection system · model registry</div>
-            <h1 class="h2 fw-bold text-dark mb-2">Models &amp; checkpoints</h1>
-            <p class="text-secondary mb-0">Compare the three railway-defect detectors, their inference approach, and the checkpoint status configured in this installation.</p>
+            <div class="page-eyebrow">Detection system · model registry</div>
+            <h1 class="page-title">Models &amp; checkpoints</h1>
+            <p class="page-description">Compare the railway-defect detectors, their inference approach, and the checkpoint status configured in this installation.</p>
         </div>
-        <a href="{{ route('videos.upload') }}" class="btn btn-primary rounded-pill px-4">Analyze a video <span aria-hidden="true">→</span></a>
+        <a href="{{ route('videos.upload') }}" class="btn btn-primary rounded-pill px-4 py-2">Analyze a video <span aria-hidden="true">→</span></a>
     </div>
 
     <div class="alert alert-info border-0 rounded-4 mb-4" role="note">
@@ -19,7 +19,7 @@
                     <div class="card-body p-4">
                         <div class="d-flex align-items-start justify-content-between gap-3 mb-3">
                             <div class="d-flex align-items-center gap-3">
-                                <span class="fs-3" aria-hidden="true">{{ $model['icon'] }}</span>
+                                <i class="fa-solid {{ $model['icon'] }} fs-3 text-{{ $model['tone'] }}" aria-hidden="true"></i>
                                 <div>
                                     <h2 class="h4 fw-bold mb-1">{{ $model['name'] }}</h2>
                                     <span class="badge rounded-pill bg-{{ $model['tone'] }}-subtle text-{{ $model['tone'] === 'warning' ? 'dark' : $model['tone'] }}">{{ $model['category'] }}</span>

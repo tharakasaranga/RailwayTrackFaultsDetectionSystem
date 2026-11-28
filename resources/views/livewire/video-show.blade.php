@@ -1,9 +1,10 @@
-<div class="container py-4" @if (in_array($video->status, ['pending', 'processing'])) wire:poll.2s @endif>
+<div class="page-shell" @if (in_array($video->status, ['pending', 'processing'])) wire:poll.2s @endif>
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="page-header">
         <div>
-            <h2 class="fw-bold text-dark mb-1">Railway Track Analysis</h2>
-            <p class="text-muted mb-0">{{ $video->original_name }}</p>
+            <div class="page-eyebrow">Inspection details</div>
+            <h1 class="page-title">Railway track analysis</h1>
+            <p class="page-description text-break">{{ $video->original_name }}</p>
         </div>
 
         <div class="d-flex gap-2">
@@ -11,14 +12,14 @@
                 <button type="button" class="btn btn-outline-danger rounded-pill px-4"
                     wire:click="stopAnalysis" wire:confirm="Stop this analysis?"
                     wire:loading.attr="disabled" wire:target="stopAnalysis">
-                    <i class="bi bi-stop-circle me-1"></i>
+                    <i class="fa-solid fa-stop me-1" aria-hidden="true"></i>
                     <span wire:loading.remove wire:target="stopAnalysis">Stop Analysis</span>
                     <span wire:loading wire:target="stopAnalysis">Stopping...</span>
                 </button>
             @endif
 
             <a href="{{ route('videos.index') }}" class="btn btn-outline-secondary rounded-pill px-4">
-                Back to List
+                Analysis history
             </a>
         </div>
     </div>
@@ -44,7 +45,7 @@
                     </h5>
 
                     @if ($video->status === 'completed' && $video->output_path)
-                        <video class="w-100 rounded-3 shadow-sm" controls preload="metadata">
+                        <video class="video-preview w-100 rounded-3 shadow-sm" controls preload="metadata">
                             <source src="{{ route('videos.output', $video) }}" type="video/mp4">
                             Your browser does not support video playback.
                         </video>
@@ -58,7 +59,7 @@
                             </div>
                         @endif
                     @elseif (in_array($video->status, ['pending', 'processing']))
-                        <div class="text-center py-5">
+                        <div class="text-center py-5" role="status" aria-live="polite">
 
                             <div class="spinner-border text-primary mb-3" style="width:3rem;height:3rem;">
                             </div>
@@ -97,7 +98,7 @@
                     @elseif ($video->status === 'failed')
                         <div class="alert alert-danger mb-0">
                             <strong>
-                                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                                <i class="fa-solid fa-triangle-exclamation me-2" aria-hidden="true"></i>
                                 Processing Failed
                             </strong>
 
@@ -108,7 +109,7 @@
                     @elseif ($video->status === 'cancelled')
                         <div class="alert alert-secondary mb-0">
                             <strong>
-                                <i class="bi bi-stop-circle me-2"></i>
+                                <i class="fa-solid fa-stop me-2" aria-hidden="true"></i>
                                 Analysis stopped
                             </strong>
                             <div class="mt-2">{{ $video->error_message ?? 'The analysis was cancelled.' }}</div>
@@ -240,7 +241,7 @@
             <div class="card border-0 shadow-sm rounded-4 mb-4">
                 <div class="card-body p-4">
 
-                    <h5 class="fw-bold mb-3">Analysis Summary</h5>
+                    <h2 class="section-title mb-3">Analysis summary</h2>
 
                     <div class="d-flex justify-content-between mb-3">
                         <span class="text-muted">Status</span>
@@ -294,7 +295,7 @@
             <div class="card border-0 shadow-sm rounded-4">
                 <div class="card-body p-4">
 
-                    <h5 class="fw-bold mb-1">Detected Railway Defects</h5>
+                    <h2 class="section-title mb-1">Detected railway defects</h2>
                     <p class="small text-muted mb-3">Repeated detections of the same class and overlapping location across nearby frames are counted once. The annotated video still shows boxes on every frame. Re-run older analyses to regenerate their gallery and deduplicated counts.</p>
 
                     <div class="row g-2 mb-3">
@@ -335,7 +336,7 @@
                     @empty
 
                         <div class="text-center text-muted py-3">
-                            <i class="bi bi-shield-check text-success fs-3 d-block mb-1"></i>
+                            <i class="fa-solid fa-shield text-success fs-3 d-block mb-1" aria-hidden="true"></i>
                             No railway defects detected.
                         </div>
                     @endforelse

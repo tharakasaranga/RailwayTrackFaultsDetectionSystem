@@ -11,7 +11,8 @@ if (themeToggle && themeToggleIcon && themeToggleLabel) {
 
         themeToggle.setAttribute('aria-pressed', String(isDark));
         themeToggle.setAttribute('aria-label', `Enable ${isDark ? 'light' : 'dark'} mode`);
-        themeToggleIcon.textContent = isDark ? '☀️' : '🌙';
+        themeToggleIcon.classList.toggle('fa-sun', isDark);
+        themeToggleIcon.classList.toggle('fa-moon', !isDark);
         themeToggleLabel.textContent = isDark ? 'Light mode' : 'Dark mode';
     };
 

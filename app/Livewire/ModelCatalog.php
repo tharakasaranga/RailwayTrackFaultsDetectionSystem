@@ -17,7 +17,7 @@ class ModelCatalog extends Component
             'input' => '640 px inference image size',
             'strengths' => ['Fast, one-pass inference', 'Useful for continuous video review', 'Bounding boxes include class and confidence'],
             'tradeoff' => 'Detection quality depends on the trained checkpoint and confidence threshold.',
-            'icon' => '⚡',
+            'icon' => 'fa-bolt',
             'tone' => 'primary',
         ],
         'mobilenet' => [
@@ -28,7 +28,7 @@ class ModelCatalog extends Component
             'input' => '320 × 320 px model input',
             'strengths' => ['Compact MobileNetV3 backbone', 'Designed for efficient inference', 'Returns class, confidence, and bounding box'],
             'tradeoff' => 'A smaller input and lightweight backbone can trade detail for efficiency.',
-            'icon' => '📱',
+            'icon' => 'fa-mobile-screen-button',
             'tone' => 'success',
         ],
         'fasterrcnn' => [
@@ -39,7 +39,7 @@ class ModelCatalog extends Component
             'input' => 'Torchvision-managed image scaling',
             'strengths' => ['Region-proposal based detection', 'ResNet-50 feature backbone with FPN', 'Useful as a comparison to single-stage models'],
             'tradeoff' => 'The two-stage pipeline generally prioritizes detailed detection over minimum inference cost.',
-            'icon' => '🔎',
+            'icon' => 'fa-magnifying-glass',
             'tone' => 'warning',
         ],
     ];

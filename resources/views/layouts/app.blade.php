@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+
 <head>
     <meta charset="utf-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
 
     <script>
         (() => {
@@ -22,96 +22,60 @@
         })();
     </script>
 
-    <title>
-        {{ config('app.name', 'Railway Fault Detection') }}
-    </title>
+    <title>{{ config('app.name', 'Railway Fault Detection') }}</title>
 
-    {{-- Bootstrap CSS and Vite assets --}}
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-
-    {{-- Livewire styles --}}
     @livewireStyles
 </head>
 
 <body>
-
-    <div class="d-flex min-vh-100">
-
-        {{-- Sidebar --}}
+    <div class="app-shell d-lg-flex">
         @include('components.sidebar')
 
-        {{-- Main content area --}}
-        <main class="flex-grow-1">
+        <main class="app-main">
+            <header class="app-topbar d-flex align-items-center gap-3">
+                <button class="mobile-nav-toggle d-lg-none" type="button" data-bs-toggle="offcanvas"
+                    data-bs-target="#app-sidebar" aria-controls="app-sidebar" aria-label="Open navigation menu">
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                </button>
 
-            {{-- Top navigation bar --}}
-            <nav class="navbar navbar-expand-lg border-bottom shadow-sm">
-                <div class="container-fluid">
-
-                    <span class="navbar-brand fw-bold mb-0">
-                        Railway Track Fault Detection
-                    </span>
-
-                    <div class="ms-auto d-flex align-items-center gap-3">
-                        <span class="text-muted d-none d-md-inline">
-                            AI-Based Railway Research System
-                        </span>
-                        <button
-                            type="button"
-                            id="theme-toggle"
-                            class="btn btn-outline-secondary btn-sm rounded-pill px-3"
-                            aria-label="Enable dark mode"
-                            aria-pressed="false"
-                        >
-                            <span id="theme-toggle-icon" aria-hidden="true">🌙</span>
-                            <span id="theme-toggle-label">Dark mode</span>
-                        </button>
-                    </div>
-
+                <div class="d-flex flex-column">
+                    <span class="topbar-title">Railway Track Fault Detection</span>
+                    <span class="topbar-caption d-none d-sm-inline">AI-powered inspection workspace</span>
                 </div>
-            </nav>
 
-            {{-- Page content --}}
-            <div class="container-fluid p-4">
+                <div class="ms-auto">
+                    <button type="button" id="theme-toggle" class="btn theme-toggle rounded-pill px-3"
+                        aria-label="Enable dark mode" aria-pressed="false">
+                        <i id="theme-toggle-icon" class="theme-toggle-icon fa-solid fa-moon" aria-hidden="true"></i>
+                        <span id="theme-toggle-label" class="theme-toggle-label">Dark mode</span>
+                    </button>
+                </div>
+            </header>
 
-                {{-- Flash success message --}}
+            <div class="page-content">
                 @if (session()->has('success'))
-                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <div class="page-shell alert alert-success alert-dismissible fade show rounded-3 mb-4"
+                        role="alert">
                         {{ session('success') }}
-
-                        <button
-                            type="button"
-                            class="btn-close"
-                            data-bs-dismiss="alert"
-                            aria-label="Close">
-                        </button>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>
                 @endif
 
-                {{-- Flash error message --}}
                 @if (session()->has('error'))
-                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <div class="page-shell alert alert-danger alert-dismissible fade show rounded-3 mb-4"
+                        role="alert">
                         {{ session('error') }}
-
-                        <button
-                            type="button"
-                            class="btn-close"
-                            data-bs-dismiss="alert"
-                            aria-label="Close">
-                        </button>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>
                 @endif
 
-                {{-- Livewire component content --}}
                 {{ $slot }}
-
             </div>
-
         </main>
-
     </div>
 
-    {{-- Livewire scripts --}}
     @livewireScripts
-
 </body>
+
 </html>

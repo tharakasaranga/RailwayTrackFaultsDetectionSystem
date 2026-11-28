@@ -1,93 +1,82 @@
-<div
-    class="d-flex flex-column flex-shrink-0 p-3 text-white bg-dark"
-    style="width: 260px; min-height: 100vh;"
+<aside
+    class="app-sidebar offcanvas-lg offcanvas-start d-flex flex-column"
+    id="app-sidebar"
+    tabindex="-1"
+    aria-labelledby="sidebar-brand-title"
 >
-    {{-- Application title --}}
-    <a
-        href="{{ route('dashboard') }}"
-        class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none"
-    >
-        <span class="fs-5 fw-bold">
-            Railway Fault Detection
-        </span>
-    </a>
+    <div class="d-flex align-items-center justify-content-between">
+        <a href="{{ route('dashboard') }}" class="sidebar-brand" id="sidebar-brand-title">
+            <span class="brand-mark" aria-hidden="true">
+                <i class="fa-solid fa-train-subway" aria-hidden="true"></i>
+            </span>
+            <span>
+                <span class="brand-name">Railway Insight</span>
+                <span class="brand-caption">Track inspection platform</span>
+            </span>
+        </a>
 
-    <hr>
-
-    {{-- Navigation menu --}}
-    <ul class="nav nav-pills flex-column mb-auto">
-
-        {{-- Dashboard --}}
-        <li class="nav-item mb-2">
-            <a
-                href="{{ route('dashboard') }}"
-                class="nav-link text-white {{ request()->routeIs('dashboard') ? 'active' : '' }}"
-            >
-                <span class="me-2">📊</span>
-                Dashboard
-            </a>
-        </li>
-
-        {{-- Upload video --}}
-        <li class="nav-item mb-2">
-            <a
-                href="{{ route('videos.upload') }}"
-                class="nav-link text-white {{ request()->routeIs('videos.upload') ? 'active' : '' }}"
-            >
-                <span class="me-2">📤</span>
-                Analyze Video
-            </a>
-        </li>
-
-        {{-- Video results --}}
-        <li class="nav-item mb-2">
-            <a
-                href="{{ route('videos.index') }}"
-                class="nav-link text-white {{ request()->routeIs('videos.index') ? 'active' : '' }}"
-            >
-                <span class="me-2">🎞️</span>
-                Analysis Results
-            </a>
-        </li>
-
-        {{-- Models --}}
-        <li class="nav-item mb-2">
-            <a
-                href="{{ route('models.index') }}"
-                class="nav-link text-white {{ request()->routeIs('models.*') ? 'active' : '' }}"
-            >
-                <span class="me-2">🧠</span>
-                Models
-            </a>
-        </li>
-
-        {{-- Research analytics --}}
-        <li class="nav-item mb-2">
-            <a
-                href="{{ route('research.analytics') }}"
-                class="nav-link text-white {{ request()->routeIs('research.*') ? 'active' : '' }}"
-            >
-                <span class="me-2">📈</span>
-                Research Analytics
-            </a>
-        </li>
-
-    </ul>
-
-    <hr>
-
-    {{-- System information --}}
-    <div class="small text-secondary">
-        <div class="fw-bold text-white mb-1">
-            AI Railway Research System
-        </div>
-
-        <div>
-            YOLO-based Fault Localization
-        </div>
-
-        <div>
-            Laravel + Livewire
-        </div>
+        <button
+            type="button"
+            class="sidebar-close d-lg-none"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#app-sidebar"
+            aria-label="Close navigation menu"
+        >
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
     </div>
-</div>
+
+    <div class="sidebar-section-label">Workspace</div>
+
+    <nav class="nav nav-pills flex-column sidebar-nav" aria-label="Main navigation">
+        <a
+            href="{{ route('dashboard') }}"
+            class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}"
+            @if (request()->routeIs('dashboard')) aria-current="page" @endif
+        >
+            <i class="sidebar-nav-icon fa-solid fa-gauge-high" aria-hidden="true"></i>
+            Dashboard
+        </a>
+
+        <a
+            href="{{ route('videos.upload') }}"
+            class="nav-link {{ request()->routeIs('videos.upload') ? 'active' : '' }}"
+            @if (request()->routeIs('videos.upload')) aria-current="page" @endif
+        >
+            <i class="sidebar-nav-icon fa-solid fa-cloud-arrow-up" aria-hidden="true"></i>
+            Analyze video
+        </a>
+
+        <a
+            href="{{ route('videos.index') }}"
+            class="nav-link {{ request()->routeIs('videos.index', 'videos.show') ? 'active' : '' }}"
+            @if (request()->routeIs('videos.index', 'videos.show')) aria-current="page" @endif
+        >
+            <i class="sidebar-nav-icon fa-solid fa-film" aria-hidden="true"></i>
+            Analysis results
+        </a>
+
+        <a
+            href="{{ route('models.index') }}"
+            class="nav-link {{ request()->routeIs('models.*') ? 'active' : '' }}"
+            @if (request()->routeIs('models.*')) aria-current="page" @endif
+        >
+            <i class="sidebar-nav-icon fa-solid fa-microchip" aria-hidden="true"></i>
+            Model registry
+        </a>
+
+        <a
+            href="{{ route('research.analytics') }}"
+            class="nav-link {{ request()->routeIs('research.*') ? 'active' : '' }}"
+            @if (request()->routeIs('research.*')) aria-current="page" @endif
+        >
+            <i class="sidebar-nav-icon fa-solid fa-chart-line" aria-hidden="true"></i>
+            Research analytics
+        </a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <div class="sidebar-status"><span class="sidebar-status-dot"></span> Inspection workspace</div>
+        <div>YOLO-based fault localization</div>
+    </div>
+</aside>

@@ -8,7 +8,7 @@ A Laravel web application with Python-based computer vision for detecting railwa
 - MySQL
 - Node.js and npm
 - Python 3.11 recommended
-- Access to the trained model checkpoints in the project's Google Drive folder (see [Model weights](#model-weights))
+- Access to the trained model checkpoints in the project's [Google Drive folder](https://drive.google.com/drive/folders/1JwfNEpLhVUBIJkKiWKPWg9twrcxHi-rU?usp=sharing)
 
 ## Setup
 
@@ -17,7 +17,7 @@ Run the commands below from the repository root. Examples use Windows PowerShell
 ### 1. Clone the repository
 
 ```powershell
-git clone https://github.com/tharakasaranga/Railway_track_faults_detection_system.git
+git clone [https://github.com/tharakasaranga/Railway_track_faults_detection_system.git](https://github.com/tharakasaranga/Railway_track_faults_detection_system.git)
 cd Railway_track_faults_detection_system
 ```
 
@@ -26,7 +26,7 @@ cd Railway_track_faults_detection_system
 Start MySQL and create an empty database. For example, in the MySQL client:
 
 ```sql
-CREATE DATABASE railway_fault_detection CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE railway_fault_detection;
 ```
 
 Create the Laravel environment file and edit the database settings before running migrations:
@@ -70,9 +70,7 @@ python -m pip install -r python/requirements.txt
 
 ### 4. Download the model weights
 
-Model files are excluded from Git. Download the checkpoints from the shared Google Drive folder and copy each file to the exact destination below. Create the directories if they do not exist; preserve the filenames and capitalization.
-
-**Google Drive:** `<ADD_SHARED_GOOGLE_DRIVE_FOLDER_LINK>`
+Model files are excluded from Git. Download the checkpoints from the shared [Google Drive folder](https://drive.google.com/drive/folders/1JwfNEpLhVUBIJkKiWKPWg9twrcxHi-rU?usp=sharing) and copy each file to the exact destination below. Create the directories if they do not exist; preserve the filenames and capitalization.
 
 | Model | Checkpoint filename | Destination from the repository root |
 | --- | --- | --- |
@@ -85,8 +83,6 @@ Create the destination directories from PowerShell if needed:
 ```powershell
 New-Item -ItemType Directory -Force python/models/best, python/models/fasterRCnn, python/models/mobileNet
 ```
-
-The three checkpoints above are required for their respective model options and for ensemble analysis. Make sure the Google Drive files are fully downloaded and are not still compressed in an archive.
 
 ### 5. Run migrations and seed the database
 
@@ -109,27 +105,14 @@ php artisan serve
 Start the queue worker in the second:
 
 ```powershell
-php artisan queue:work --queue=default --tries=1 --timeout=0
+php artisan queue:work
 ```
 
 Open [http://localhost:8000](http://localhost:8000). Keep both processes running while using the app; video analysis is queued and will not progress without the worker.
 
-The frontend assets are built during setup. If you are changing frontend code, run `npm run dev` in another terminal.
-
 ### Large video uploads
 
-The application supports videos up to 500 MB. `php artisan serve` uses PHP's CLI configuration and does not read the project's `.user.ini`; if uploads exceed your current PHP limits, update the loaded CLI `php.ini` (at least `upload_max_filesize=512M` and `post_max_size=520M`) and restart the server. Also ensure the server machine has enough temporary and storage disk space.
-
-## Model files that are not required
-
-The following local checkpoint files are not part of the three required paths. If present in your `python/models/` folder, they can be handled as follows:
-
-- `python/models/yolo/best.pt` — unused duplicate; the application and evaluator use `python/models/best/best.pt`.
-- `python/models/best.pt` — redundant fallback copy. It can be removed as long as `python/models/best/best.pt` is kept.
-- `python/models/last.pt` — not required for inference; the copy in the current workspace is empty. The seeder may still create an inactive “Last Checkpoint” database record without a usable checkpoint file.
-- `python/models/old/best_old.pt` — optional fastener-specialist checkpoint. Inference loads it automatically when present; remove it only if you do not want that extra specialist behavior.
-
-Keep the three required checkpoint files in the table above. The optional fastener specialist is not required for YOLOv8, Faster R-CNN, MobileNet, or ensemble analysis.
+The application supports videos up to 500 MB. `php artisan serve` uses PHP's CLI configuration and does not read the project's `.user.ini`; if uploads exceed your current PHP limits, update the loaded CLI `php.ini` (at least `upload_max_filesize=512M` and `post_max_size=520M`) and restart the server.
 
 ## Optional: evaluate models
 
